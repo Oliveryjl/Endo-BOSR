@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "status": "partial-preview",
+  "assets": [
+    {
+      "path": "docs/media/architecture-preview.webp",
+      "sha256": "889d9297c1f57dac6ce1d58757788d2d346b83306f9e18347370089136221127",
+      "bytes": 72390
+    },
+    {
+      "path": "docs/media/paired-input.webp",
+      "sha256": "a972bb1c612fc1b37db52ca8baa5756a2842cd9b71a770bb0cbaa98fbd020eaa",
+      "bytes": 19610
+    },
+    {
+      "path": "docs/media/paired-restored.webp",
+      "sha256": "51ff2161965aaa660182d0b0d5f2d0091d902831a54797937d8c731ee048a041",
+      "bytes": 18764
+    }
+  ],
+  "note": "Raster derivatives only. Full figures, manuscripts and editable originals are not included."
+}
