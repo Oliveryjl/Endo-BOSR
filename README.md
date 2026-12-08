@@ -26,6 +26,14 @@ It **does not implement or reproduce the research model**. Reserved API names
 raise `NotReleasedError`; no weights are embedded or downloaded. There is no
 promised release date.
 
+### 🔒 Locked / release pending
+
+The project page marks the BRSA/reconstruction and full-paper panels with a
+padlock and a **source not released** preview. The dimmed lines are decorative
+placeholders, not concealed source code. Locked means the implementation or
+artifact is **absent from this repository**, not password-protected or encrypted.
+Any file actually uploaded to a public repository remains publicly readable.
+
 ## View the project page
 
 Open `docs/index.html` directly in a modern browser. The page uses local assets

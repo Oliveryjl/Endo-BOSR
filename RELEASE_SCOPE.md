@@ -25,6 +25,10 @@ No browser cover, password, blur effect or JavaScript restriction is used as an
 access-control mechanism. Inspecting webpage source exposes only the material
 listed as available above. There is no undistributed "hidden download".
 
+The locked-preview panels use padlock icons and decorative line placeholders.
+They contain no source code, encrypted payload or unlock mechanism. Their
+purpose is to communicate that the corresponding artifacts are not released.
+
 ## Image terms
 
 The three manuscript-derived raster previews are supplied for display as part
