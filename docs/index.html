@@ -63,13 +63,17 @@
     <div class="release-console">
       <div class="release-menu" role="tablist" aria-label="Release components">
         <button id="tab-audit" role="tab" aria-selected="true" aria-controls="release-panel" data-release="audit" tabindex="0"><span>Artifact auditing</span><b class="open-tag">OPEN</b></button>
-        <button id="tab-model" role="tab" aria-selected="false" aria-controls="release-panel" data-release="model" tabindex="-1"><span>BRSA + reconstruction</span><b>UNRELEASED</b></button>
-        <button id="tab-paper" role="tab" aria-selected="false" aria-controls="release-panel" data-release="paper" tabindex="-1"><span>Paper + full figures</span><b>RESERVED</b></button>
+        <button id="tab-model" role="tab" aria-selected="false" aria-controls="release-panel" data-release="model" tabindex="-1"><span class="locked-tab-label"><svg class="lock-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M6 10h12a1 1 0 0 1 1 1v9H5v-9a1 1 0 0 1 1-1Z"/><path d="M12 14v3"/></svg>BRSA + reconstruction</span><b>LOCKED</b></button>
+        <button id="tab-paper" role="tab" aria-selected="false" aria-controls="release-panel" data-release="paper" tabindex="-1"><span class="locked-tab-label"><svg class="lock-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M6 10h12a1 1 0 0 1 1 1v9H5v-9a1 1 0 0 1 1-1Z"/><path d="M12 14v3"/></svg>Paper + full figures</span><b>LOCKED</b></button>
       </div>
       <div class="release-panel" id="release-panel" role="tabpanel" aria-labelledby="tab-audit" tabindex="0">
         <p id="release-kicker" class="eyebrow">AVAILABLE IN THIS REPOSITORY</p>
         <h3 id="release-name">Result-contract auditing</h3>
         <p id="release-copy">Check that supplied support contains occupancy, that output pixels outside support are unchanged, and that a declared temporal trace uses no future frames.</p>
+        <div class="locked-source" id="locked-source" hidden>
+          <div class="placeholder-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="locked-message"><svg class="lock-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M6 10h12a1 1 0 0 1 1 1v9H5v-9a1 1 0 0 1 1-1Z"/><path d="M12 14v3"/></svg><strong id="locked-title">SOURCE NOT RELEASED</strong><span id="locked-description">Implementation is not included in the public repository.</span><span class="locked-status">Release pending</span></div>
+        </div>
         <pre id="release-tree" aria-label="Available source files">src/bosr_audit/
   contracts.py    artifact &amp; timeline checks
   io.py           lossless raster readers

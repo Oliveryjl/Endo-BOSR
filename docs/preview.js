@@ -18,15 +18,15 @@
     preserved: ['PRESERVED OBSERVATION', cols * rows - support.size, 'The output keeps the observed input outside the authorized support.']
   };
   const components = {
-    audit: {kicker:'AVAILABLE IN THIS REPOSITORY', title:'Result-contract auditing',
+    audit: {locked:false, kicker:'AVAILABLE IN THIS REPOSITORY', title:'Result-contract auditing',
       copy:'Check that supplied support contains occupancy, that output pixels outside support are unchanged, and that a declared temporal trace uses no future frames.',
       tree:'src/bosr_audit/\n  contracts.py    artifact & timeline checks\n  io.py           lossless raster readers\n  cli.py          offline audit commands\n  release.py      explicit unavailable APIs',
       note:'A passing audit checks the supplied artifacts only. It does not validate hidden anatomy or reproduce paper metrics.'},
-    model: {kicker:'NOT INCLUDED IN THIS RELEASE', title:'Core model: release pending',
+    model: {locked:true, lockTitle:'CORE SOURCE NOT RELEASED', lockDescription:'BRSA, reconstruction and weights are not included in the public repository.', kicker:'LOCKED / RELEASE PENDING', title:'Core model: release pending',
       copy:'The BRSA confidence predictor, support optimizer, causal reconstruction model, training recipes and checkpoints are withheld.',
-      tree:'BRSA implementation          NOT RELEASED\nReconstruction model         NOT RELEASED\nTraining & fine-tuning        NOT RELEASED\nPretrained checkpoints       NOT RELEASED',
+      tree:'[LOCKED] BRSA implementation\n[LOCKED] Reconstruction model\n[LOCKED] Training & fine-tuning\n[LOCKED] Pretrained checkpoints',
       note:'The reserved Python entry points raise NotReleasedError. They do not return a fake reconstruction or silently copy the input.'},
-    paper: {kicker:'SELECTED VISUALS ONLY', title:'Full research artifacts: reserved',
+    paper: {locked:true, lockTitle:'FULL ARTIFACTS RESERVED', lockDescription:'Only the sanitized previews are included. Full documents and original figures are absent.', kicker:'LOCKED / SELECTED VISUALS ONLY', title:'Full research artifacts: reserved',
       copy:'This preview contains one paired visual example and a flattened, redacted architecture excerpt. Full documents are not bundled.',
       tree:'Manuscript & supplementary   NOT INCLUDED\nFull tables & comparisons    NOT INCLUDED\nEditable PPTX / vector PDFs  NOT INCLUDED\nPrivate videos & splits      NOT INCLUDED',
       note:'There is no hidden download, full-resolution original, or removable CSS cover containing the withheld material.'}
@@ -67,6 +67,11 @@
       if (active && focus) button.focus();
     });
     document.getElementById('release-panel').setAttribute('aria-labelledby', 'tab-' + key);
+    document.getElementById('locked-source').hidden = !data.locked;
+    if (data.locked) {
+      document.getElementById('locked-title').textContent = data.lockTitle;
+      document.getElementById('locked-description').textContent = data.lockDescription;
+    }
   }
   const tabs = [...document.querySelectorAll('[data-release]')];
   tabs.forEach((button, index) => {
@@ -82,4 +87,5 @@
     });
   });
   setLayer('support');
+  setRelease('audit', false);
 })(typeof globalThis !== 'undefined' ? globalThis : this);
