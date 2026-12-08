@@ -16,9 +16,18 @@ for (const layer of ['occupancy', 'support', 'preserved']) {
 assert.equal(api.descriptions.preserved[1] + api.support.size, 240);
 for (const key of ['audit', 'model', 'paper']) for (const field of ['kicker','title','copy','tree','note']) assert.ok(api.components[key][field]);
 assert.match(api.components.model.copy, /withheld/);
+assert.equal(api.components.audit.locked, false);
+for (const key of ['model', 'paper']) {
+  assert.equal(api.components[key].locked, true);
+  assert.ok(api.components[key].lockTitle);
+  assert.ok(api.components[key].lockDescription);
+}
 const html = fs.readFileSync(path.join(base, 'docs/index.html'), 'utf8');
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(x => x[1]);
 assert.equal(new Set(ids).size, ids.length, 'Duplicate HTML id');
+assert.match(html, /id="locked-source" hidden/);
+assert.match(html, /class="placeholder-lines" aria-hidden="true"/);
+assert.ok(ids.includes('locked-title') && ids.includes('locked-description'));
 for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
   const url = match[1];
   if (url === '#') continue;

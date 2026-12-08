@@ -7,6 +7,9 @@ Checked on 2026-12-08 with Python 3.12 and Node.js 24.
   explicit unavailable APIs, the JSON fixture and CLI exit codes.
 - Site-source checks: three layers, three release panels, 720 schematic cell
   states, local resource paths, unique element IDs and image semantics.
+- Locked-preview contract: the audit panel stays open; model and full-artifact
+  panels display an explicit unreleased state with decorative placeholders,
+  not hidden source. Reserved Python APIs still raise NotReleasedError.
 - Browser review at desktop size and a 390 × 844 viewport: image loading,
   schematic changes, release tabs, keyboard Home navigation, the scope page
   and absence of console warnings/errors. No horizontal page overflow was
